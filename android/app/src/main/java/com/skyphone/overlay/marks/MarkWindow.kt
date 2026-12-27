@@ -91,7 +91,24 @@ internal class MarkWindow private constructor(private val app: Context, stop: ((
         return accept(packet.put("w", geo.videoW).put("h", geo.videoH))
     }
     fun preview(item: JSONObject) { stream.preview(item)?.let { local(it) } }
-    fun ready(id: String, command: JSONObject) = stream.ready(id, command)?.let(::local) == true
+
+    /** Only the standalone session subscribes. Drafts and desktop annotations never enter this path. */
+    interface FinalMarkObserver {
+        fun rendered(id: String, command: JSONObject)
+        fun cancel()
+    }
+    var observer: FinalMarkObserver? = null
+        set(value) {
+            field = value
+            board.onCleared = value?.let { Runnable(it::cancel) }
+        }
+
+    fun ready(id: String, command: JSONObject): Boolean {
+        if (stream.ready(id, command)?.let(::local) != true) return false
+        observer?.rendered(id, command)
+        return true
+    }
+
     fun clear() {
         stream.reset()
         board.clearMarks()

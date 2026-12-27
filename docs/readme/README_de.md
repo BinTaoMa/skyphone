@@ -58,6 +58,8 @@ Verwenden Sie dieselbe Version der Android-App und der CLI oder Desktop-App. Erl
 
 Probieren Sie in der Einheitenumrechnung des Taschenrechners „Kreise das Temperatursymbol ein und hebe die Zeile für Länge hervor. Erkläre den Unterschied auf dem Bildschirm, ohne etwas anzutippen.“ Der Text erscheint nach und nach. Markierungen lassen Berührungen durch und verschwinden automatisch oder auf Zuruf. Android kann sie auf dem Sperrbildschirm und in geschützten Ansichten ausblenden.
 
+Unter **Einstellungen → Antworten vorlesen** (朗读回复) kann die Android-App fertige Untertitel mit einer installierten chinesischen Offline-Stimme vorlesen, wenn keine Sprachausgabe aus der Cloud erkannt wird. Die Option ist standardmäßig aus. Aktivieren Sie zuerst die Textantworten. Ohne geeignete Stimme bleiben die Untertitel verfügbar.
+
 Bei einer Sitzung vom Computer aus übernimmt dieser Anmeldung, Bildschirmaufnahme und Mikrofoneingabe. Die Zeichenbefehle gelangen über eine temporäre ADB-Verbindung zum Smartphone. Die normale Steuerung funktioniert auch mit einer älteren APK oder ohne installierte APK.
 
 ### Scrollen auf Android

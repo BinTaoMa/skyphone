@@ -22,6 +22,7 @@ import com.skyphone.overlay.lsposed.LsposedIntegration
 import com.skyphone.overlay.marks.MarkWindow
 import com.skyphone.overlay.net.AuthManager
 import com.skyphone.overlay.net.SkydiveApi
+import com.skyphone.overlay.service.ReplyReader
 import com.skyphone.overlay.service.OverlayService
 import java.text.NumberFormat
 
@@ -121,6 +122,16 @@ fun MainActivity.settingsPage(page: Page) = stack().apply {
         Page.SETTINGS -> {
             section("使用偏好")
             row("账号", accountLabel) { show(Page.ACCOUNT) }
+            val readout = prefs.getBoolean(ReplyReader.ENABLED, false)
+            row("朗读回复", if (readout) "已开启" else "已关闭") {
+                AlertDialog.Builder(this@settingsPage).setTitle("朗读回复")
+                    .setMessage("没有收到云端语音时，使用手机已安装的离线中文音色朗读最终字幕。需要开启文字回复。没有合适音色时只显示字幕，不自动下载。听不清时请检查助手音量。")
+                    .setNegativeButton("取消", null)
+                    .setPositiveButton(if (readout) "关闭朗读" else "开启朗读") { _, _ ->
+                        prefs.edit { putBoolean(ReplyReader.ENABLED, !readout) }
+                        show(page)
+                    }.show()
+            }
             row("语音控制", if (OverlayService.status.active) "返回会话" else "开启") {
                 show(Page.HOME)
                 if (!OverlayService.status.active) beginVoice()
