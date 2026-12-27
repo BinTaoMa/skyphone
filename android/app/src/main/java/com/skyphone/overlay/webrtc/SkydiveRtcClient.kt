@@ -76,6 +76,7 @@ data class RemoteCommandUpdate(
 
 class SkydiveRtcClient(
     private val context: Context,
+    private val mediaCoexist: Boolean = false,
     private val onEvent: (RtcEvent) -> Unit,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -250,6 +251,13 @@ class SkydiveRtcClient(
         val encoderFactory = DefaultVideoEncoderFactory(egl.eglBaseContext, true, true)
         val decoderFactory = DefaultVideoDecoderFactory(egl.eglBaseContext)
         val adm = JavaAudioDeviceModule.builder(context.applicationContext)
+            .apply {
+                if (mediaCoexist) {
+                    setAudioAttributes(android.media.AudioAttributes.Builder()
+                        .setUsage(android.media.AudioAttributes.USAGE_ASSISTANT)
+                        .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                }
+            }
             .setUseHardwareAcousticEchoCanceler(true)
             .setUseHardwareNoiseSuppressor(true)
             .setAudioSource(android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION)

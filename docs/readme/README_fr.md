@@ -52,6 +52,8 @@ Sous Android 13 ou version ultérieure, l’APK signé fonctionne de façon auto
 
 Pendant la session, le son et l’écran sont transmis au cloud. Couper le micro laisse le partage d’écran actif. Terminez la session pour arrêter le partage. En cas de coupure réseau, l’application Android autonome maintient la capture d’écran active et retente automatiquement la connexion pendant trois minutes au maximum (six tentatives au plus). La nouvelle connexion peut perdre le contexte de la conversation précédente. Touchez Arrêter pour annuler la reconnexion.
 
+Dans l’application Android autonome, **Paramètres → Lecture simultanée** (媒体共存) permet de donner des commandes vocales pendant la lecture. Cette option est désactivée par défaut et prend effet à la prochaine session. Android choisit le périphérique audio. Si un appel est détecté, le partage s’arrête.
+
 ### Annotations à l’écran sur Android
 
 Utilisez la même version de l’application Android et de la CLI ou de l’application de bureau. Sur le téléphone, ouvrez **Paramètres → Annotations à l’écran** (设置 → 屏幕标注) et autorisez Skyphone à s’afficher par-dessus les autres applications. La commande vocale fonctionne aussi sans cette autorisation. Le même APK permet une utilisation autonome ou depuis un ordinateur via ADB.

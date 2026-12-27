@@ -297,7 +297,9 @@ class OverlayService : Service() {
             if (SkyAccessibilityService.instance == null) return fail("请开启无障碍服务")
             null
         }
-        audio = VoiceAudio(this) { fail("音频被占用，请结束通话后重试") }
+        val coexist = prefs.getBoolean(VoiceAudio.MEDIA_COEXIST, false)
+        audio = VoiceAudio(this, coexist) { fail("音频被占用，请结束通话后重试") }
+        if (audio?.externalCall == true) return fail("正在通话，请结束通话后重试", "phone_call")
         audio?.start()
         val proxyUrl = prefs.getString("http_proxy", "").orEmpty()
 
@@ -326,7 +328,7 @@ class OverlayService : Service() {
         }
 
         lateinit var rtc: SkydiveRtcClient
-        rtc = SkydiveRtcClient(this) { event ->
+        rtc = SkydiveRtcClient(this, mediaCoexist = coexist) { event ->
             if (Looper.myLooper() == Looper.getMainLooper()) {
                 if (rtcClient === rtc) onRtcEvent(event)
             } else handler.post { if (rtcClient === rtc) onRtcEvent(event) }
@@ -415,6 +417,9 @@ class OverlayService : Service() {
             while (rtcClient === rtc) {
                 delay(200)
                 if (rtcClient !== rtc) return@launch
+                if (audio?.externalCall == true) {
+                    return@launch fail("检测到来电或通话，已停止共享", "phone_call")
+                }
                 if (getSystemService(android.media.AudioManager::class.java).isMicrophoneMute) {
                     return@launch fail("麦克风已被系统关闭，请开启后重试", "mic_muted")
                 }
@@ -526,7 +531,7 @@ class OverlayService : Service() {
         when (event) {
             RtcEvent.ChannelOpen -> Unit
             RtcEvent.AudioFailure -> fail("音频不可用，请检查麦克风和耳机")
-            is RtcEvent.Speaking -> rtcClient?.duck(!muted && event.active)
+            is RtcEvent.Speaking -> rtcClient?.duck(audio?.shouldDuck(muted, event.active) == true)
             RtcEvent.FirstSample -> {
                 sampled = true
                 ready()

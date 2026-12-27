@@ -23,6 +23,7 @@ import com.skyphone.overlay.marks.MarkWindow
 import com.skyphone.overlay.net.AuthManager
 import com.skyphone.overlay.net.SkydiveApi
 import com.skyphone.overlay.service.OverlayService
+import com.skyphone.overlay.service.VoiceAudio
 import java.text.NumberFormat
 
 private fun LinearLayout.section(title: String) {
@@ -125,6 +126,19 @@ fun MainActivity.settingsPage(page: Page) = stack().apply {
                 show(Page.HOME)
                 if (!OverlayService.status.active) beginVoice()
             }
+            put(android.widget.Switch(context).apply {
+                text = "媒体共存"
+                textSize = 17f
+                setTextColor(ink)
+                minimumHeight = dp(60)
+                isChecked = prefs.getBoolean(VoiceAudio.MEDIA_COEXIST, false)
+                setOnCheckedChangeListener { _, enabled ->
+                    prefs.edit { putBoolean(VoiceAudio.MEDIA_COEXIST, enabled) }
+                }
+            })
+            put(label("播放视频或音乐时继续听取指令。检测到通话时停止共享。下次会话生效。", 14, muted)
+                .apply { gravity = Gravity.START; setPadding(0, 0, 0, dp(12)) })
+            put(View(context).apply { setBackgroundColor(edge) }, h = 1)
             row("Root 模式", when {
                 checkingRoot -> "验证中…"
                 rootMode -> "已开启"
