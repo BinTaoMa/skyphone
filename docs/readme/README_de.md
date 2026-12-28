@@ -52,6 +52,8 @@ Ab Android 13 läuft die signierte APK eigenständig ohne Computer, USB oder ADB
 
 Während der Sitzung werden Ton und Bildschirm an die Cloud übertragen. Auch bei stummgeschaltetem Mikrofon bleibt der Bildschirm freigegeben. Beende die Sitzung, um die Freigabe zu stoppen. Bei einer Netzwerkunterbrechung hält die eigenständige Android-App die Bildschirmaufnahme aktiv und versucht bis zu drei Minuten lang automatisch eine Wiederverbindung (maximal sechs Versuche). Dabei kann der bisherige Gesprächskontext verloren gehen. Tippe auf „Stopp“, um die Wiederherstellung abzubrechen.
 
+In der eigenständigen Android-App können Sie unter **Einstellungen → Gleichzeitige Medienwiedergabe** (媒体共存) Sprachbefehle während der Wiedergabe zulassen. Die Option ist standardmäßig aus und gilt ab der nächsten Sitzung. Android wählt das Audiogerät. Bei einem erkannten Anruf endet die Freigabe.
+
 ### Bildschirmmarkierungen auf Android
 
 Verwenden Sie dieselbe Version der Android-App und der CLI oder Desktop-App. Erlauben Sie Skyphone auf dem Smartphone unter **Einstellungen → Bildschirmmarkierungen** (设置 → 屏幕标注), Inhalte über anderen Apps anzuzeigen. Die Sprachsteuerung funktioniert auch ohne diese Berechtigung. Dieselbe APK unterstützt Sitzungen auf dem Smartphone und über ADB.
