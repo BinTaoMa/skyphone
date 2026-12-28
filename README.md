@@ -60,6 +60,8 @@ Use the same release of the Android app and the CLI or desktop app. On the phone
 
 Try “Circle the temperature icon and highlight the length row. Explain the difference on screen without tapping.” Text appears as it streams. Marks let touches pass through and fade automatically. Ask to clear them at any time. Android may hide annotations on the lock screen and on protected screens.
 
+**Settings → Read replies aloud** (朗读回复) optionally reads final captions with an installed offline Chinese voice if no cloud speech is detected. It’s off by default. Enable text replies first. Without a suitable voice, captions still work.
+
 For a computer session, connect the phone and start Skyphone as usual. The computer handles sign-in, screen capture and microphone input. The phone receives drawing instructions over a temporary ADB connection. A missing or older APK leaves ordinary control available.
 
 ### Scrolling on Android

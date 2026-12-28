@@ -60,6 +60,8 @@ Usa la misma versión de la app de Android y de la CLI o la app de escritorio. E
 
 En el conversor de unidades de la calculadora, prueba a decir «Rodea el icono de temperatura y resalta la fila de longitud. Explica la diferencia en pantalla sin tocar nada». El texto aparece a medida que se genera. Las marcas dejan pasar los toques y se borran solas o cuando lo pidas. Android puede ocultarlas en la pantalla de bloqueo y en las vistas protegidas.
 
+En **Ajustes → Leer respuestas en voz alta** (朗读回复), la app puede leer los subtítulos definitivos con una voz china sin conexión ya instalada si no detecta voz de la nube. Esta opción está desactivada por defecto. Activa primero las respuestas de texto. Si no hay una voz adecuada, se mantienen los subtítulos.
+
 En las sesiones desde el ordenador, este gestiona el inicio de sesión, la captura de pantalla y el micrófono. El móvil recibe las instrucciones de dibujo por una conexión ADB temporal. El control habitual sigue disponible con un APK anterior o sin el APK.
 
 ### Desplazamiento en Android
